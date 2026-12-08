@@ -1,7 +1,7 @@
-
 import { Component, OnInit, inject, DestroyRef } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Recipe } from '../../models/recipe.model';
 import { RecipeService } from '../../services/recipe.service';
 import { RecipeListComponent } from '../../components/recipe-list/recipe-list.component';
@@ -20,6 +20,8 @@ export class RecipeCatalogComponent implements OnInit {
 
   private recipeService = inject(RecipeService);
   private destroyRef = inject(DestroyRef);
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
 
   public loading = this.recipeService.loading;
   public error = this.recipeService.error;
@@ -49,7 +51,14 @@ export class RecipeCatalogComponent implements OnInit {
         }
       });
 
-    this.recipeService.searchRecipes('');
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(params => {
+        this.searchText = params.get('search') ?? '';
+        this.selectedCategory = params.get('category') ?? 'Totes';
+
+        this.recipeService.searchRecipes(this.searchText);
+      });
   }
 
   get categories(): string[] {
@@ -71,10 +80,16 @@ export class RecipeCatalogComponent implements OnInit {
   }
 
   onFiltersApplied(filters: { searchText: string; category: string }): void {
-    this.searchText = filters.searchText;
-    this.selectedCategory = filters.category;
     this.selectedRecipe = null;
-    this.recipeService.searchRecipes(filters.searchText);
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        search: filters.searchText || null,
+        category: filters.category === 'Totes' ? null : filters.category
+      },
+      queryParamsHandling: 'merge'
+    });
   }
 
   onRetry(): void {

@@ -1,6 +1,50 @@
+
 <main class="page-container">
   <h1>Detall de la recepta</h1>
-  <p>Identificador de la recepta: {{ recipeId }}</p>
+
+  @if (loading) {
+    <p>Carregant recepta...</p>
+  } @else if (recipe) {
+    <h2>{{ recipe.title }}</h2>
+
+    <nav class="tabs" aria-label="Pestanyes del detall">
+      <button type="button" (click)="selectTab('detall')"
+        [class.active]="activeTab === 'detall'">
+        Detall
+      </button>
+
+      <button type="button" (click)="selectTab('ingredients')"
+        [class.active]="activeTab === 'ingredients'">
+        Ingredients
+      </button>
+
+      <button type="button" (click)="selectTab('preparacio')"
+        [class.active]="activeTab === 'preparacio'">
+        Preparació
+      </button>
+    </nav>
+
+    <section class="tab-content">
+      @if (activeTab === 'detall') {
+        <h3>Informació de la recepta</h3>
+        <p>{{ recipe.description }}</p>
+        <p><strong>Categoria:</strong> {{ recipe.category }}</p>
+        <p><strong>Temps de preparació:</strong> {{ recipe.prepTimeMinutes }} minuts</p>
+      }
+
+      @if (activeTab === 'ingredients') {
+        <h3>Ingredients</h3>
+        <p>Consulta els ingredients de la recepta seleccionada.</p>
+      }
+
+      @if (activeTab === 'preparacio') {
+        <h3>Preparació</h3>
+        <p>Consulta els passos d'elaboració de la recepta seleccionada.</p>
+      }
+    </section>
+  } @else {
+    <p>No s'ha trobat cap recepta amb l'identificador {{ recipeId }}.</p>
+  }
 
   <a routerLink="/recipes">Tornar al catàleg</a>
 </main>

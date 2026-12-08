@@ -1,0 +1,27 @@
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabs button {
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #444;
+  border-bottom: 3px solid transparent;
+}
+
+.tabs button.active {
+  color: #1a56db;
+  font-weight: bold;
+  border-bottom-color: #1a56db;
+}
+
+.tab-content {
+  padding: 1rem 0 2rem;
+}
