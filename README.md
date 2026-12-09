@@ -10,13 +10,13 @@ Tastify és una aplicació web de receptes de cuina desenvolupada amb Angular. E
 
 ## Versions utilitzades
 
-* Node.js: 24.21.0
-* npm: 11.19.0
-* Angular CLI: 22.2.0
-* Angular: 22.2.0
-* Git: 2.34.1
-* TypeScript: 6.0.3
-* SCSS per als estils
+- Node.js: 24.21.0
+- npm: 11.19.0
+- Angular CLI: 22.2.0
+- Angular: 22.2.0
+- Git: 2.34.1
+- TypeScript: 6.0.3
+- SCSS per als estils
 
 ## Com crear i executar el projecte
 
@@ -129,17 +129,111 @@ L'EAC3 incorpora un formulari reactiu per cercar i filtrar receptes.
 - Historial de cerques amb `localStorage`.
 - Recuperació de cerques anteriors i control d'errors amb `try/catch`.
 
+## Estat de l'EAC4
+
+L'EAC4 incorpora la navegació avançada, les rutes parametritzades, l'autenticació simulada i les optimitzacions de rendiment.
+
+### Branca de treball
+
+`ra4-navegacio`
+
+### Mapa de rutes
+
+| Ruta | Component o secció | Tipus |
+|---|---|---|
+| `/recipes` | RecipeCatalogComponent | Catàleg |
+| `/recipes/:id` | RecipeDetailComponent | Detall amb paràmetre |
+| `/login` | LoginComponent | Inici de sessió |
+| `/dashboard` | DashboardComponent | Ruta protegida |
+| `/help` | HelpComponent | Càrrega lazy |
+| `**` | Redirecció a `/recipes` | Ruta comodí |
+
+La navegació principal permet accedir al catàleg, iniciar sessió, consultar l'espai personal i obrir l'apartat d'ajuda.
+
+També s'hi ha implementat un indicador de navegació o breadcrumb i la identificació de la ruta activa.
+
+### Paràmetres de ruta i queryParams
+
+- `ActivatedRoute` permet llegir l'identificador de la recepta.
+- La ruta `/recipes/:id` mostra el detall de la recepta seleccionada.
+- Els queryParams permeten seleccionar pestanyes del detall: `detall`, `ingredients` i `preparacio`.
+- Els paràmetres `search` i `category` conserven la cerca i els filtres a la URL.
+- `Router.navigate()` permet fer navegació programàtica.
+
+### Autenticació i protecció de rutes
+
+- `AuthService` gestiona l'estat d'autenticació mitjançant Angular Signals.
+- `authGuard` protegeix la ruta `/dashboard`.
+- Si l'usuari no està autenticat, es redirigeix a `/login` amb el paràmetre `returnUrl`.
+- Després d'iniciar sessió correctament, es recupera la ruta que s'havia sol·licitat.
+
+Credencials de demostració:
+
+- Usuari: `tastify`
+- Contrasenya: `tastify123`
+
+### Lazy loading i preloading
+
+- L'apartat d'ajuda es carrega mitjançant `loadChildren`.
+- Les rutes de l'apartat d'ajuda estan definides a `src/app/pages/help/help.routes.ts`.
+- S'ha configurat `PreloadAllModules` amb `withPreloading()` a `app.config.ts`.
+- La configuració permet carregar anticipadament els mòduls lazy després de la càrrega inicial.
+
+### Estructura i arquitectura
+
+- `pages/`: pàgines principals de l'aplicació.
+- `components/`: components reutilitzables.
+- `services/`: serveis de dades i autenticació.
+- `models/`: models de dades.
+- `guards/`: protecció de rutes.
+- `adapters/`: adaptació de dades de l'API.
+- `config/`: configuració de l'API.
+- `data/`: dades de prova.
+- `validators/`: validacions personalitzades.
+
+La documentació ampliada de l'arquitectura i la navegació es troba a `docs/navegacio.md`.
+
+### Optimització del rendiment
+
+- `ChangeDetectionStrategy.OnPush` està configurat a `RecipeListComponent` i `RecipeCardComponent`.
+- S'ha incorporat Angular CDK Scrolling per virtualitzar la llista de receptes.
+- La directiva `cdkVirtualFor` permet renderitzar els elements visibles de la llista.
+- S'ha utilitzat `@defer (on interaction)` per diferir la càrrega del formulari de creació de receptes fins que l'usuari hi interactua.
+
+### Compilació de producció
+
+Per compilar el projecte:
+
+```bash
+ng build
+```
+
+Resultat de l'última compilació comprovada:
+
+| Element | Mida |
+|---|---:|
+| Chunk inicial total | 403,15 kB |
+| Transferència inicial estimada | 105,40 kB |
+| Chunk lazy `help-routes` | 623 bytes |
+| Temps de compilació | 2,904 segons |
+
+La compilació s'ha completat correctament.
+
 ## Execució del projecte
 
 Cal obrir dos terminals:
 
 Terminal 1 — API:
 
-`npm run api`
+```bash
+npm run api
+```
 
 Terminal 2 — Angular:
 
-`ng serve`
+```bash
+ng serve
+```
 
 L'aplicació estarà disponible a `http://localhost:4200` i l'API a `http://localhost:3000/recipes`.
 
@@ -147,12 +241,16 @@ L'aplicació estarà disponible a `http://localhost:4200` i l'API a `http://loca
 
 Per executar les proves:
 
-`npm test`
+```bash
+npm test
+```
 
 Per compilar el projecte:
 
-`npm run build`
+```bash
+npm run build
+```
 
-## Branca de lliurament
+## Branca de lliurament actual
 
-La branca final de treball és `ra3-serveis`.
+La branca final de treball de l'EAC4 és `ra4-navegacio`.

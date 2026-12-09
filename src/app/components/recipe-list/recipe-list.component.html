@@ -1,10 +1,15 @@
-<div class="recipe-list">
-  @for (recipe of recipes; track recipe.id) {
-    <app-recipe-card
-      [recipe]="recipe"
-      (recipeSelected)="onRecipeSelected($event)"
-    />
-  } @empty {
-    <p class="empty-message">No s'han trobat receptes.</p>
-  }
-</div>
+@if (recipes.length > 0) {
+  <cdk-virtual-scroll-viewport itemSize="250" class="recipe-viewport">
+    <div
+      class="recipe-item"
+      *cdkVirtualFor="let recipe of recipes; trackBy: trackRecipe"
+    >
+      <app-recipe-card
+        [recipe]="recipe"
+        (recipeSelected)="onRecipeSelected($event)"
+      />
+    </div>
+  </cdk-virtual-scroll-viewport>
+} @else {
+  <p class="empty-message">No s'han trobat receptes.</p>
+}

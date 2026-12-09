@@ -1,7 +1,17 @@
-.recipe-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
+.recipe-viewport {
+  width: 100%;
+  height: 600px;
+}
+
+.recipe-item {
+  height: 250px;
+  box-sizing: border-box;
+  padding: 8px 0;
+}
+
+app-recipe-card {
+  display: block;
+  height: 100%;
 }
 
 .empty-message {

@@ -1,4 +1,10 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import {
+  Component,
+  Input,
+  Output,
+  EventEmitter,
+  ChangeDetectionStrategy
+} from '@angular/core';
 import { Recipe } from '../../models/recipe.model';
 import { RecipeCategoryComponent } from '../recipe-category/recipe-category.component';
 
@@ -7,7 +13,8 @@ import { RecipeCategoryComponent } from '../recipe-category/recipe-category.comp
   standalone: true,
   imports: [RecipeCategoryComponent],
   templateUrl: './recipe-card.component.html',
-  styleUrl: './recipe-card.component.scss'
+  styleUrl: './recipe-card.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RecipeCardComponent {
   @Input() recipe!: Recipe;
