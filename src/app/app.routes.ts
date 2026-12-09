@@ -34,9 +34,8 @@ export const routes: Routes = [
   },
   {
     path: 'help',
-    loadComponent: () =>
-      import('./pages/help/help.component').then(m => m.HelpComponent),
-    data: { breadcrumb: 'Ajuda' }
+    loadChildren: () =>
+      import('./pages/help/help.routes').then(m => m.helpRoutes)
   },
   {
     path: '**',
