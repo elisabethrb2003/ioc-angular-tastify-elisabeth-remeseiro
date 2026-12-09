@@ -1,4 +1,3 @@
-
 import { Injectable, signal } from '@angular/core';
 
 @Injectable({
@@ -9,8 +8,19 @@ export class AuthService {
 
   isAuthenticated = this.authenticated.asReadonly();
 
-  login(): void {
-    this.authenticated.set(true);
+  private readonly demoUsername = 'tastify';
+  private readonly demoPassword = 'tastify123';
+
+  login(username: string, password: string): boolean {
+    if (
+      username === this.demoUsername &&
+      password === this.demoPassword
+    ) {
+      this.authenticated.set(true);
+      return true;
+    }
+
+    return false;
   }
 
   logout(): void {

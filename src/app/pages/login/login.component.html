@@ -1,8 +1,35 @@
+
 <main class="page-container">
   <h1>Iniciar sessió</h1>
   <p>Accés de demostració a Tastify.</p>
 
-  <button type="button" (click)="onLogin()">
-    Entrar en mode demostració
-  </button>
+  <form (ngSubmit)="onLogin()">
+    <div class="form-group">
+      <label for="username">Usuari</label>
+      <input
+        id="username"
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+        required
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="password">Contrasenya</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+      >
+    </div>
+
+    @if (errorMessage) {
+      <p class="error-message" role="alert">{{ errorMessage }}</p>
+    }
+
+    <button type="submit">Iniciar sessió</button>
+  </form>
 </main>
